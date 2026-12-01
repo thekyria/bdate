@@ -52,7 +52,7 @@ kotlin {
 }
 
 dependencies {
-    implementation("com.google.androidbrowserhelper:androidbrowserhelper:2.7.4")
+    implementation("com.google.androidbrowserhelper:androidbrowserhelper:2.8.0")
     implementation("androidx.work:work-runtime-ktx:2.12.0")
 
     testImplementation("junit:junit:4.13.2")
