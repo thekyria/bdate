@@ -1,0 +1,53 @@
+name: Scorecard
+
+# Rates the repository's security practices (pinned actions, token
+# permissions, branch protection, ...). Findings go to the Security tab and
+# the score to https://scorecard.dev/viewer/?uri=github.com/thekyria/bdate
+# Based on https://github.com/ossf/scorecard-action/blob/main/examples/scorecard.yml
+on:
+  branch_protection_rule:
+  push:
+    branches: ["main"]
+  schedule:
+    - cron: "41 4 * * 1"
+
+permissions: {}
+
+# This job never needs the Actions cache.
+cache-mode: none
+
+concurrency:
+  group: scorecard-${{ github.ref }}
+  cancel-in-progress: true
+
+# scorecard.dev rejects results from a workflow with top-level or job-level
+# "env" or "defaults", or with steps other than these actions ("run" included):
+# https://github.com/ossf/scorecard-action#workflow-restrictions
+jobs:
+  analysis:
+    name: Scorecard analysis
+    runs-on: ubuntu-latest
+    # Scorecard only supports the default branch.
+    if: github.event.repository.default_branch == github.ref_name
+    permissions:
+      contents: read
+      security-events: write # upload findings to code scanning
+      id-token: write # sign the results published to scorecard.dev
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run Scorecard
+        uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
+        with:
+          results_file: results.sarif
+          results_format: sarif
+          publish_results: true
+          fail_on_publish_error: true
+
+      - name: Upload findings to code scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          sarif_file: results.sarif

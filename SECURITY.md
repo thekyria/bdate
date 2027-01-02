@@ -28,5 +28,7 @@ maintainer directly.
 - No binary files in the repository besides the clock's icons and the Gradle
   wrapper jar, which CI checks against Gradle's published checksums.
 - GitHub Actions are pinned by commit SHA.
+- [OpenSSF Scorecard](https://scorecard.dev/viewer/?uri=github.com/thekyria/bdate)
+  rates the repository's security practices weekly and on every push to `main`.
 - Dependabot keeps the GitHub Actions and the dev and Android dependencies
   up to date.
