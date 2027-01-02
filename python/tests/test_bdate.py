@@ -1,8 +1,11 @@
 import io
 import json
+import os
+import time
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from datetime import datetime, timedelta, timezone
+from unittest import mock
 
 import bdate
 
@@ -241,6 +244,24 @@ class CliTests(unittest.TestCase):
         seasonal = json.loads(buf.getvalue())["seasonal"]
         self.assertEqual(seasonal["period"], "day")
         self.assertTrue(1 <= seasonal["hour"] <= 12)
+
+    @unittest.skipUnless(hasattr(time, "tzset"), "needs time.tzset")
+    def test_naive_date_uses_that_dates_offset(self):
+        def run(date):
+            out = io.StringIO()
+            with redirect_stdout(out):
+                self.assertEqual(bdate.main(["-d", date, "--json"]), 0)
+            return out.getvalue()
+
+        # A POSIX rule, so the test does not depend on the system's zone database.
+        try:
+            with mock.patch.dict(os.environ, {"TZ": "EET-2EEST,M3.5.0/3,M10.5.0/4"}):
+                time.tzset()
+                # One date in summer time and one outside it, whatever today is.
+                self.assertEqual(run("2026-07-16T09:00"), run("2026-07-16T09:00+03:00"))
+                self.assertEqual(run("2026-01-16T09:00"), run("2026-01-16T09:00+02:00"))
+        finally:
+            time.tzset()
 
 
 if __name__ == "__main__":
