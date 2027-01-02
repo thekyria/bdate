@@ -285,9 +285,9 @@ def main(argv=None) -> int:
             print(f"bdate: invalid date: {args.date!r}", file=sys.stderr)
             return 1
         if now.tzinfo is None:
-            now = now.replace(
-                tzinfo=timezone.utc if args.utc else datetime.now().astimezone().tzinfo
-            )
+            # astimezone() on a naive value takes the local offset of that date,
+            # not today's, so DST is respected.
+            now = now.replace(tzinfo=timezone.utc) if args.utc else now.astimezone()
     else:
         now = datetime.now(timezone.utc) if args.utc else datetime.now().astimezone()
 
