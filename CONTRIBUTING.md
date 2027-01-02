@@ -5,11 +5,11 @@ Thanks for your interest in bdate.
 ## Reporting a bug
 
 Open an [issue](https://github.com/thekyria/bdate/issues/new/choose). There
-are two forms: **Wrong date or hour** if bdate reckoned something you believe
+are three forms: **Wrong date or hour** if bdate reckoned something you believe
 is wrong (please give the date, time zone and place, and a source for what
-you expected), and **Something else is broken** for crashes, install problems
-or the clock misbehaving. For security issues, see [SECURITY.md](SECURITY.md)
-instead.
+you expected), **Something else is broken** for crashes, install problems
+or the clock misbehaving, and **Feature request** for ideas. For security
+issues, see [SECURITY.md](SECURITY.md) instead.
 
 ## Sending a change
 
