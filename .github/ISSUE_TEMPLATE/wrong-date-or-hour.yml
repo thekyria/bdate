@@ -12,6 +12,8 @@ body:
         - Clock app (bdate.app or the GitHub Pages clock)
         - Command line (Python)
         - JavaScript library
+        - Web API
+        - Android app or widget
         - Documentation
     validations:
       required: true
