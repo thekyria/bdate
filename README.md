@@ -2,6 +2,8 @@
 
 **English** | [Ελληνικά](README.el.md)
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/thekyria/bdate/badge)](https://scorecard.dev/viewer/?uri=github.com/thekyria/bdate)
+
 `date(1)`, but the way a Byzantine would have reckoned it.
 
 ```

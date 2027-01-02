@@ -2,6 +2,8 @@
 
 [English](README.md) | **Ελληνικά**
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/thekyria/bdate/badge)](https://scorecard.dev/viewer/?uri=github.com/thekyria/bdate)
+
 Η εντολή `date(1)`, αλλά όπως θα μετρούσε τον χρόνο ένας Βυζαντινός.
 
 ```
